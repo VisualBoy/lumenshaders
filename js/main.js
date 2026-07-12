@@ -387,6 +387,14 @@ function fmtSec(v) { return (+v).toFixed(1) + "s"; }
 function buildRail() {
   var rail = document.getElementById("rail");
 
+  /* MOBILE RANDOMIZE */
+  var sRandom = UI.el("div", "rail-section mobile-only-section", rail);
+  var btnRandomMobile = UI.el("button", "btn btn-primary", sRandom);
+  btnRandomMobile.style.width = "100%";
+  btnRandomMobile.style.justifyContent = "center";
+  btnRandomMobile.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.4" cy="5.4" r="1.25" fill="currentColor"/><circle cx="10.6" cy="10.6" r="1.25" fill="currentColor"/><circle cx="10.6" cy="5.4" r="1.25" fill="currentColor"/><circle cx="5.4" cy="10.6" r="1.25" fill="currentColor"/></svg>Randomize';
+  btnRandomMobile.addEventListener("click", randomizeAll);
+
   /* STYLE */
   var sStyle = UI.section(rail, "Style", function () {
     P.synthOn = false;
@@ -620,13 +628,46 @@ function setPlayingUI(v) {
 /* ---------------- boot ---------------- */
 
 function wireControls() {
+  var aspectOptions = Object.keys(ASPECTS).map(function (k) { return [k, k]; });
   var segRefresh = UI.segmented(
     document.getElementById("aspect-seg"),
-    Object.keys(ASPECTS).map(function (k) { return [k, k]; }),
+    aspectOptions,
     get("aspect"),
     function (v) { P.aspect = v; fitCanvas(); }
   );
   reg(segRefresh);
+
+  var segRefreshMobile = UI.segmented(
+    document.getElementById("aspect-seg-mobile"),
+    aspectOptions,
+    get("aspect"),
+    function (v) { P.aspect = v; fitCanvas(); }
+  );
+  reg(segRefreshMobile);
+
+  /* Mobile menu */
+  var mobileMenu = document.getElementById("mobile-menu");
+  document.getElementById("btn-mobile-menu").addEventListener("click", function() {
+    mobileMenu.hidden = false;
+  });
+  document.getElementById("btn-mobile-menu-close").addEventListener("click", function() {
+    mobileMenu.hidden = true;
+  });
+
+  /* Populate mobile export grid */
+  var mobileExpGrid = document.getElementById("export-grid-mobile");
+  UI.exportButton(mobileExpGrid, "Image", "PNG",
+    '<svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="5.5" r="1.5" fill="currentColor"/><path d="M2 12 L6 8 L9 11 L11.5 8.5 L14 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    function () { mobileMenu.hidden = true; Modals.openExport("png"); });
+  UI.exportButton(mobileExpGrid, "Video", "WEBM",
+    '<svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 7 L14.5 4.5 V11.5 L10.5 9" fill="currentColor"/></svg>',
+    function () { mobileMenu.hidden = true; Modals.openExport("video"); });
+  UI.exportButton(mobileExpGrid, "Looping GIF", "GIF",
+    '<svg viewBox="0 0 16 16"><path d="M13.5 8 a5.5 5.5 0 1 1 -1.6 -3.9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.8 1.6 V4.4 H11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    function () { mobileMenu.hidden = true; Modals.openExport("gif"); });
+  UI.exportButton(mobileExpGrid, "Gradient set", "ZIP",
+    '<svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+    function () { mobileMenu.hidden = true; Modals.openSetGenerator(); });
 
   Engine.onFps(function (fps) {
     document.getElementById("meta-fps").textContent = fps + " fps";
