@@ -2,6 +2,8 @@
 
 **[Try it live →](https://lumenshaders.vercel.app/)**
 
+**[Mobile UI version ✓](https://lumenshaders-rouge.vercel.app/)**
+
 A self-contained web tool that generates looping abstract shader art: liquid chrome, silk ribbons, soft gradient blooms, aura rings, light rays, halftone fields, data glyphs, reeded glass and pixel mosaics. Everything is rendered in real time with WebGL2 and every animation is a mathematically perfect loop.
 
 ![Liquid Chrome](docs/preview-chrome.png)
