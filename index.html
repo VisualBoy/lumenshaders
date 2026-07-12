@@ -70,6 +70,9 @@
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2 H10 L13 5 V14 H3 Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7.5 H10.5 M5.5 10 H10.5" stroke="currentColor" stroke-width="1.2"/></svg>
       Docs
     </a>
+    <button class="icon-btn mobile-menu-trigger" id="btn-mobile-menu" title="Menu">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12 V2 M5 5 L8 2 L11 5 M2 8 V14 H14 V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
   </div>
 </header>
 
@@ -111,6 +114,43 @@
     <div class="overlay-detail mono" id="overlay-detail">...</div>
     <div class="progress"><div class="progress-fill" id="overlay-bar"></div></div>
     <button class="btn overlay-cancel" id="overlay-cancel">Cancel</button>
+  </div>
+</div>
+
+<div class="overlay" id="mobile-menu" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">Options</div>
+      <button class="modal-close" id="btn-mobile-menu-close" aria-label="Close">
+        <svg viewBox="0 0 14 14"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="mobile-menu-content">
+      <div class="rail-section" style="display:flex; flex-direction:column; align-items:center; gap:8px; padding-bottom:20px;">
+        <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true" style="width:24px; height:24px;">
+          <path d="M10 1 L19 10 L10 19 L1 10 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10 5.5 L14.5 10 L10 14.5 L5.5 10 Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name" style="font-family:var(--font-display); font-weight:600; font-size:18px; letter-spacing:0.22em;">LUMEN</span>
+        <span class="brand-sub" style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); letter-spacing:0.04em;">generative shader studio</span>
+      </div>
+      <div class="rail-section">
+        <div class="section-title">Aspect Ratio</div>
+        <div style="margin-top:12px; display:flex; justify-content:center;">
+          <div class="segmented" id="aspect-seg-mobile" role="group" aria-label="Canvas aspect ratio"></div>
+        </div>
+      </div>
+      <div class="rail-section">
+        <div class="section-title">Export</div>
+        <div class="export-grid" id="export-grid-mobile"></div>
+      </div>
+      <div class="rail-section" style="border:none">
+        <a class="btn btn-ghost" href="docs.html" style="width:100%; justify-content:center;">
+          <svg viewBox="0 0 16 16" aria-hidden="true" style="width:14px;height:14px"><path d="M3 2 H10 L13 5 V14 H3 Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7.5 H10.5 M5.5 10 H10.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          Documentation
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 
